@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Assignment Output</title>
+</head>
+<body>
+    <h2>Open Console to View Output</h2>
+    <p>Press <strong>F12</strong> → Go to Console Tab</p>
+
+    <script>
+        // ✅ Exercise 1: Personal Information Storage
+        let myName = "Esperance Mwanzo"; 
+        let myAge = 19;   
+        let mySchool = "Kabarak University"; 
+        let myHobbies = ["Coding", "Reading", "Travelling"]; 
+
+        function displayMyInfo() {
+            console.log("My Name: " + myName);
+            console.log("My Age: " + myAge);
+            console.log("My School: " + mySchool);
+            console.log("My Hobbies: " + myHobbies.join(", "));
+        }
+        
+        displayMyInfo();
+
+
+        // ✅ Exercise 2: Simple Calculator
+        function add(a, b) {
+            return a + b;
+        }
+
+        function subtract(a, b) {
+            return a - b;
+        }
+
+        function multiply(a, b) {
+            return a * b;
+        }
+
+        function divide(a, b) {
+            if (b === 0) {
+                return "Error: Cannot divide by zero!";
+            }
+            return a / b;
+        }
+
+        console.log("5 + 3 =", add(5, 3));
+        console.log("10 - 4 =", subtract(10, 4));
+        console.log("6 × 7 =", multiply(6, 7));
+        console.log("20 ÷ 5 =", divide(20, 5));
+        console.log("10 ÷ 0 =", divide(10, 0));
+
+
+        // ✅ Mini-Project: Student Grade Calculator
+        let students = [];
+
+        function addStudent(name, scores) {
+            students.push({ name: name, scores: scores });
+        }
+
+        function calculateAverage(scores) {
+            let total = 0;
+            for (let score of scores) {
+                total += score;
+            }
+            return total / scores.length;
+        }
+
+        function getLetterGrade(average) {
+            if (average >= 90) return "A";
+            else if (average >= 80) return "B";
+            else if (average >= 70) return "C";
+            else if (average >= 60) return "D";
+            else return "F";
+        }
+
+        function displayStudentReport(studentName) {
+            let student = students.find(s => s.name === studentName);
+
+            if (!student) {
+                console.log("Student not found!");
+                return;
+            }
+
+            let avg = calculateAverage(student.scores);
+            let grade = getLetterGrade(avg);
+
+            console.log("------ STUDENT REPORT ------");
+            console.log("Name: " + student.name);
+            console.log("Scores: " + student.scores.join(", "));
+            console.log("Average Score: " + avg.toFixed(2));
+            console.log("Letter Grade: " + grade);
+            console.log("----------------------------");
+        }
+
+        addStudent("Esperance", [90, 85, 88]);
+        addStudent("James", [70, 65, 72]);
+        displayStudentReport("Esperance");
+        displayStudentReport("James");
+
+    </script>
+</body>
+</html>
